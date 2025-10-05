@@ -1,0 +1,29 @@
+import java.util.*;
+public class RemoveDuplicateWithSets{
+    public static void main(String args[]) {
+        String[] words = {"app", "ban", "app", "ora","ban" };
+        List<String> resultLinkedHashSet   = withLinkedHashSet(words);
+        List<String> resultHashset   = withHashSet(words);
+        System.out.println("With LinkedHashset "+resultLinkedHashSet);
+        System.out.println("With Hashset "+resultHashset);
+    }
+    
+    public static List<String> withLinkedHashSet(String[] words) {
+       Set<String> set = new LinkedHashSet<>(List.of(words));
+       return new ArrayList<>(set);
+    }
+    
+    
+    public static List<String> withHashSet(String[] words) {
+       Set<String> set = new HashSet<>();
+       List<String> result = new ArrayList<>();
+       for(String word : words) {
+           
+           if (set.add(word)) {
+               result.add(word);
+           }
+       }
+       return result;
+    }
+    
+}
